@@ -30,7 +30,7 @@ static void kill_and_reap(int32_t pid) {
     proc_reap(pid);
 }
 
-void test_memory(void) {
+void test_memory(int* total_passed, int* total_failed) {
     mem_stats_t before, after, s;
     passed = failed = 0;
     kprintf("\n== Memory manager ==\n");
@@ -99,4 +99,7 @@ void test_memory(void) {
     proc_reap(p);
 
     kprintf("\n== Memory tests: %d passed, %d failed ==\n", passed, failed);
+
+    *total_passed += passed;
+    *total_failed += failed;
 }
